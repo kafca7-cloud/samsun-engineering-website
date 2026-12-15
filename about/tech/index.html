@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" crossorigin="anonymous">
 <title>기술력·전문성 | SAMSUN 삼선엔지니어링</title>
-<meta name="description" content="㈜삼선엔지니어링 핵심 엔지니어 이력, CAT 공인 자격, 국내외 CAT 교육센터 이수 현황. Marine Installation Diagnostics, Master Mechanic, MCS Troubleshooting 등 공식 인증 보유.">
+<meta name="description" content="㈜삼선엔지니어링 핵심 인력의 CAT 기술교육 이수와 국가기술자격 보유 현황. D3600 Master Mechanic·MCS Troubleshooting 등 Caterpillar 공식 기술교육 이수, 전기공사기사·전기기사·산업안전기사 등 국가기술자격 보유.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.samsuneng.co.kr/about/tech/">
 
@@ -480,37 +480,54 @@ h1, h2, h3, h4, h5, h6,
   margin: 0;
   font-weight: 500;
 }
-/* 국가 자격 구분선 */
-.engineer-quals .quals-divider {
-  list-style: none;
-  padding: 8px 0 4px 0 !important;
-  margin: 6px 0 4px 0;
-  border-top: 1px dashed var(--cat-border);
-  font-size: 10px !important;
-  font-weight: 800 !important;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--cat-yellow) !important;
-}
-.engineer-quals .quals-divider::before {
-  display: none !important;
-}
-
-
-/* ─── 이수증 썸네일 그리드 ─── */
-.cert-thumbs {
-  margin-top: 1rem;
+/* ─── 교육 이수 / 국가기술자격 구분 (카드 안 그룹) ───
+   CAT 기술교육 이수(단위: 건)와 국가기술자격 보유(단위: 종)를 따로 묶고, 그룹마다 목록·썸네일·수치를 둔다 */
+.qual-group {
   padding-top: 1rem;
-  border-top: 1px dashed var(--cat-border);
+  border-top: 1px solid var(--cat-border);
 }
-.cert-thumbs-title {
-  font-size: 10px;
+.qual-group + .qual-group {
+  margin-top: 1.2rem;
+  border-top-style: dashed;
+}
+.qual-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 0.5rem;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 1.5px;
-  color: var(--cat-yellow);
-  text-transform: uppercase;
-  margin-bottom: 0.7rem;
+  letter-spacing: -0.1px;
+  color: var(--cat-black);
 }
+.qual-group-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.qual-group-name::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--cat-yellow);
+  flex-shrink: 0;
+}
+.qual-group-count {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--cat-yellow);
+  background: var(--cat-black);
+  padding: 2px 9px;
+}
+.qual-group .engineer-quals {
+  padding-top: 0;
+  border-top: none;
+}
+.qual-group .cert-thumbs-grid { margin-top: 0.8rem; }
+
+/* ─── 이수증·자격증 썸네일 그리드 ─── */
 .cert-thumbs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -546,7 +563,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 
-/* ─── 보유 자격 통계 ─── */
+/* ─── 기술교육 이수 · 자격 · 인증 현황 ─── */
 .quals-stats-section {
   background: var(--cat-black);
   color: var(--cat-white);
@@ -626,12 +643,38 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .stat-num-big .stat-num-suffix {
-  font-size: 24px;
-  color: rgba(255,255,255,0.5);
+  font-size: 20px;
+  color: rgba(255,255,255,0.78);
   font-weight: 700;
-  margin-left: 2px;
-  vertical-align: top;
+  margin-left: 4px;
 }
+.stats-basis {
+  margin: 0.7rem 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.6);
+  word-break: keep-all;
+}
+.stat-meta {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 0.7rem;
+}
+.stat-meta strong {
+  font-weight: 800;
+  color: var(--cat-white);
+}
+.stat-link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cat-yellow);
+  border-bottom: 1px solid rgba(255,196,0,0.45);
+  padding-bottom: 1px;
+}
+.stat-link:hover { border-bottom-color: var(--cat-yellow); }
+.stat-sub .nb { white-space: nowrap; }
 
 .stat-keyword {
   font-size: 36px;
@@ -962,7 +1005,7 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
     <h1>기술력 및 전문성</h1>
     <p class="lead">
       검증된 기술력으로, 현장을 끝까지 책임집니다.
-      CAT 공인 자격을 보유한 30년 경력 엔지니어가 직접 진단·정비를 수행합니다.
+      Caterpillar 공식 기술교육을 이수한 30년 경력 엔지니어가 직접 진단·정비를 수행합니다.
     </p>
   </div>
 </section>
@@ -995,21 +1038,21 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
           <h3 class="engineer-name">황경환 이사</h3>
           <span class="engineer-career">경력 30년+</span>
           <p class="engineer-role">엔지니어 서비스 부문 총괄</p>
-          <ul class="engineer-quals">
-            <li><strong>CAT D3600 Master&nbsp;Mechanic</strong></li>
-            <li>CAT Marine Installation Diagnostics</li>
-            <li>CAT Marine Engine Systems Troubleshooting</li>
-            <li>CAT Electronic Engine Troubleshooting</li>
-            <li>CAT C175 Engine Training</li>
-          </ul>
-          <div class="cert-thumbs">
-            <div class="cert-thumbs-title">보유 자격 5건</div>
+          <div class="qual-group">
+            <h4 class="qual-group-head"><span class="qual-group-name">CAT 기술교육 이수</span><span class="qual-group-count">5건</span></h4>
+            <ul class="engineer-quals">
+              <li><strong>CAT D3600 Master&nbsp;Mechanic</strong></li>
+              <li>CAT Marine Installation Diagnostics</li>
+              <li>CAT Marine Engine Systems Troubleshooting</li>
+              <li>CAT Electronic Engine Troubleshooting</li>
+              <li>CAT C175 Engine Training</li>
+            </ul>
             <div class="cert-thumbs-grid">
-              <div class="cert-thumb" title="D3600 Master Mechanic"><img src="/img/certifications/hwang-01-d3600-master-mechanic.jpg" alt="D3600 Master Mechanic" loading="lazy"></div>
-              <div class="cert-thumb" title="Electronic Engine TS"><img src="/img/certifications/hwang-02-electronic-engine.jpg" alt="Electronic Engine TS" loading="lazy"></div>
-              <div class="cert-thumb" title="Marine Engine TS"><img src="/img/certifications/hwang-03-marine-engine.jpg" alt="Marine Engine TS" loading="lazy"></div>
-              <div class="cert-thumb" title="Marine Installation"><img src="/img/certifications/hwang-04-marine-installation.jpg" alt="Marine Installation" loading="lazy"></div>
-              <div class="cert-thumb" title="C175 Engine Training"><img src="/img/certifications/hwang-05-c175.jpg" alt="C175 Engine Training" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT D3600 Master Mechanic 이수증"><img src="/img/certifications/hwang-01-d3600-master-mechanic.jpg" alt="CAT D3600 Master Mechanic 이수증" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT Electronic Engine Troubleshooting 이수증"><img src="/img/certifications/hwang-02-electronic-engine.jpg" alt="CAT Electronic Engine Troubleshooting 이수증" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT Marine Engine Systems Troubleshooting 이수증"><img src="/img/certifications/hwang-03-marine-engine.jpg" alt="CAT Marine Engine Systems Troubleshooting 이수증" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT Marine Installation Diagnostics 이수증"><img src="/img/certifications/hwang-04-marine-installation.jpg" alt="CAT Marine Installation Diagnostics 이수증" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT C175 Engine Training 이수증"><img src="/img/certifications/hwang-05-c175.jpg" alt="CAT C175 Engine Training 이수증" loading="lazy"></div>
             </div>
           </div>
         </div>
@@ -1018,17 +1061,17 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
           <h3 class="engineer-name">김상현 부장</h3>
           <span class="engineer-career">경력 22년+</span>
           <p class="engineer-role">해상엔진 정비 · 전자식 엔진 서비스 총괄</p>
-          <ul class="engineer-quals">
-            <li><strong>CAT MCS Troubleshooting</strong></li>
-            <li>CAT Marine Engine Systems Troubleshooting</li>
-            <li>MCS Troubleshooting 심화 이수</li>
-          </ul>
-          <div class="cert-thumbs">
-            <div class="cert-thumbs-title">보유 자격 3건</div>
+          <div class="qual-group">
+            <h4 class="qual-group-head"><span class="qual-group-name">CAT 기술교육 이수</span><span class="qual-group-count">3건</span></h4>
+            <ul class="engineer-quals">
+              <li><strong>CAT MCS Troubleshooting</strong></li>
+              <li>CAT Marine Engine Systems Troubleshooting</li>
+              <li>MCS Troubleshooting 심화</li>
+            </ul>
             <div class="cert-thumbs-grid">
-              <div class="cert-thumb" title="CAT MCS Troubleshooting"><img src="/img/certifications/kim-sh-01-mcs.jpg" alt="CAT MCS Troubleshooting" loading="lazy"></div>
-              <div class="cert-thumb" title="Marine Engine TS"><img src="/img/certifications/kim-sh-02-marine.jpg" alt="Marine Engine TS" loading="lazy"></div>
-              <div class="cert-thumb" title="MCS Advanced"><img src="/img/certifications/kim-sh-03-mcs-advanced.jpg" alt="MCS Advanced" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT MCS Troubleshooting 이수증"><img src="/img/certifications/kim-sh-01-mcs.jpg" alt="CAT MCS Troubleshooting 이수증" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT Marine Engine Systems Troubleshooting 이수증"><img src="/img/certifications/kim-sh-02-marine.jpg" alt="CAT Marine Engine Systems Troubleshooting 이수증" loading="lazy"></div>
+              <div class="cert-thumb" title="MCS Troubleshooting 심화 이수증"><img src="/img/certifications/kim-sh-03-mcs-advanced.jpg" alt="MCS Troubleshooting 심화 이수증" loading="lazy"></div>
             </div>
           </div>
         </div>
@@ -1051,18 +1094,24 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
           <h3 class="engineer-name">유미현 이사</h3>
           <span class="engineer-career">기술영업</span>
           <p class="engineer-role">발전기·엔진 영업 총괄</p>
-          <ul class="engineer-quals">
-            <li>CAT Electric Power 2 이수</li>
-            <li>CAT Marine Engine Systems Troubleshooting 이수</li>
-            <li class="quals-divider">국가 자격</li>
-            <li>전기기능사</li>
-          </ul>
-          <div class="cert-thumbs">
-            <div class="cert-thumbs-title">보유 자격 3건</div>
+          <div class="qual-group">
+            <h4 class="qual-group-head"><span class="qual-group-name">CAT 기술교육 이수</span><span class="qual-group-count">2건</span></h4>
+            <ul class="engineer-quals">
+              <li>CAT Electric Power 2</li>
+              <li>CAT Marine Engine Systems Troubleshooting</li>
+            </ul>
             <div class="cert-thumbs-grid">
-              <div class="cert-thumb" title="CAT Electric Power 2"><img src="/img/certifications/yoo-01-electric-power2.jpg" alt="CAT Electric Power 2" loading="lazy"></div>
-              <div class="cert-thumb" title="Marine Engine TS"><img src="/img/certifications/yoo-02-marine.jpg" alt="Marine Engine TS" loading="lazy"></div>
-              <div class="cert-thumb" title="전기기능사"><img src="/img/certifications/yoo-03-electrical-technician.jpg" alt="전기기능사" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT Electric Power 2 이수증"><img src="/img/certifications/yoo-01-electric-power2.jpg" alt="CAT Electric Power 2 이수증" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT Marine Engine Systems Troubleshooting 이수증"><img src="/img/certifications/yoo-02-marine.jpg" alt="CAT Marine Engine Systems Troubleshooting 이수증" loading="lazy"></div>
+            </div>
+          </div>
+          <div class="qual-group">
+            <h4 class="qual-group-head"><span class="qual-group-name">국가기술자격 보유</span><span class="qual-group-count">1종</span></h4>
+            <ul class="engineer-quals">
+              <li>전기기능사</li>
+            </ul>
+            <div class="cert-thumbs-grid">
+              <div class="cert-thumb" title="전기기능사 자격증"><img src="/img/certifications/yoo-03-electrical-technician.jpg" alt="전기기능사 자격증" loading="lazy"></div>
             </div>
           </div>
         </div>
@@ -1071,26 +1120,32 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
           <h3 class="engineer-name">임홍진 부장</h3>
           <span class="engineer-career">기술영업</span>
           <p class="engineer-role">발전기·엔진 영업 · 기술 컨설팅</p>
-          <ul class="engineer-quals">
-            <li>CAT Electric Power 2 이수</li>
-            <li>CAT Marine Engine Systems Troubleshooting 이수</li>
-            <li>CAT C175 Engine Training 이수</li>
-            <li class="quals-divider">국가 자격</li>
-            <li><strong>전기공사기사</strong></li>
-            <li><strong>전기기사</strong></li>
-            <li><strong>산업안전기사</strong></li>
-            <li>전기기능사</li>
-          </ul>
-          <div class="cert-thumbs">
-            <div class="cert-thumbs-title">보유 자격 7건</div>
+          <div class="qual-group">
+            <h4 class="qual-group-head"><span class="qual-group-name">CAT 기술교육 이수</span><span class="qual-group-count">3건</span></h4>
+            <ul class="engineer-quals">
+              <li>CAT Electric Power 2</li>
+              <li>CAT Marine Engine Systems Troubleshooting</li>
+              <li>CAT C175 Engine Training</li>
+            </ul>
             <div class="cert-thumbs-grid">
-              <div class="cert-thumb" title="CAT Electric Power 2"><img src="/img/certifications/lim-01-electric-power2.jpg" alt="CAT Electric Power 2" loading="lazy"></div>
-              <div class="cert-thumb" title="Marine Engine TS"><img src="/img/certifications/lim-02-marine.jpg" alt="Marine Engine TS" loading="lazy"></div>
-              <div class="cert-thumb" title="C175 Engine Training"><img src="/img/certifications/lim-03-c175.jpg" alt="C175 Engine Training" loading="lazy"></div>
-              <div class="cert-thumb" title="전기공사기사"><img src="/img/certifications/lim-04-electrical-construction.jpg" alt="전기공사기사" loading="lazy"></div>
-              <div class="cert-thumb" title="전기기사"><img src="/img/certifications/lim-06-electrical-engineer.jpg" alt="전기기사" loading="lazy"></div>
-              <div class="cert-thumb" title="산업안전기사"><img src="/img/certifications/lim-07-industrial-safety.jpg" alt="산업안전기사" loading="lazy"></div>
-              <div class="cert-thumb" title="전기기능사"><img src="/img/certifications/lim-05-electrical-technician.jpg" alt="전기기능사" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT Electric Power 2 이수증"><img src="/img/certifications/lim-01-electric-power2.jpg" alt="CAT Electric Power 2 이수증" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT Marine Engine Systems Troubleshooting 이수증"><img src="/img/certifications/lim-02-marine.jpg" alt="CAT Marine Engine Systems Troubleshooting 이수증" loading="lazy"></div>
+              <div class="cert-thumb" title="CAT C175 Engine Training 이수증"><img src="/img/certifications/lim-03-c175.jpg" alt="CAT C175 Engine Training 이수증" loading="lazy"></div>
+            </div>
+          </div>
+          <div class="qual-group">
+            <h4 class="qual-group-head"><span class="qual-group-name">국가기술자격 보유</span><span class="qual-group-count">4종</span></h4>
+            <ul class="engineer-quals">
+              <li><strong>전기공사기사</strong></li>
+              <li><strong>전기기사</strong></li>
+              <li><strong>산업안전기사</strong></li>
+              <li>전기기능사</li>
+            </ul>
+            <div class="cert-thumbs-grid">
+              <div class="cert-thumb" title="전기공사기사 자격증"><img src="/img/certifications/lim-04-electrical-construction.jpg" alt="전기공사기사 자격증" loading="lazy"></div>
+              <div class="cert-thumb" title="전기기사 자격증"><img src="/img/certifications/lim-06-electrical-engineer.jpg" alt="전기기사 자격증" loading="lazy"></div>
+              <div class="cert-thumb" title="산업안전기사 자격증"><img src="/img/certifications/lim-07-industrial-safety.jpg" alt="산업안전기사 자격증" loading="lazy"></div>
+              <div class="cert-thumb" title="전기기능사 자격증"><img src="/img/certifications/lim-05-electrical-technician.jpg" alt="전기기능사 자격증" loading="lazy"></div>
             </div>
           </div>
         </div>
@@ -1176,33 +1231,41 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
   </div>
 </section>
 
-<!-- 보유 자격 통계 -->
+<!-- 기술교육 이수 · 국가기술자격 · 기업 인증·면허 현황
+     수치 기준: 이 페이지에 게시한 핵심 인력 4명. 인력·이수증·자격이 바뀌면 카드의 건/종 표기와 아래 합계를 함께 고칠 것
+     · CAT 기술교육 이수 = 카드별 이수 건수의 합 (5 + 3 + 2 + 3 = 13건), 이수 인원 = 1건 이상 이수한 사람 수
+     · 국가기술자격 = 중복을 뺀 자격 종류 수 (전기공사기사·전기기사·산업안전기사·전기기능사 = 4종), 보유 인원 = 1종 이상 보유한 사람 수 -->
 <section class="quals-stats-section">
   <div class="quals-stats-inner">
     <div class="stats-header">
-      <span class="stats-eyebrow">QUALIFICATIONS</span>
-      <h2 class="stats-title">보유 자격 현황</h2>
+      <span class="stats-eyebrow">TRAINING · QUALIFICATIONS</span>
+      <h2 class="stats-title">기술교육 이수 · 자격 · 인증 현황</h2>
+      <p class="stats-basis">핵심 인력 4명 · 이 페이지에 게시한 이수증·자격증 기준</p>
     </div>
     <div class="stats-grid">
       <div class="stat-item">
-        <div class="stat-keyword">CAT</div>
-        <div class="stat-label-big">공인 교육 이수증 다수</div>
-        <div class="stat-sub">Master Mechanic · MCS Troubleshooting · Marine Engine · Electric Power · C175 Engine Training 등</div>
+        <div class="stat-num-big">13<span class="stat-num-suffix">건</span></div>
+        <div class="stat-label-big">CAT 기술교육 이수</div>
+        <div class="stat-meta">이수 인원 <strong>4명</strong></div>
+        <div class="stat-sub">Caterpillar 공식 기술교육의 과정별 이수증 — <span class="nb">D3600 Master Mechanic ·</span> <span class="nb">MCS Troubleshooting ·</span> <span class="nb">Marine Engine Systems Troubleshooting ·</span> <span class="nb">Marine Installation Diagnostics ·</span> <span class="nb">Electronic Engine Troubleshooting ·</span> <span class="nb">Electric Power 2 ·</span> <span class="nb">C175 Engine Training 등</span></div>
       </div>
       <div class="stat-item">
-        <div class="stat-keyword">국가</div>
-        <div class="stat-label-big">기술 자격 다수</div>
-        <div class="stat-sub">전기공사기사 · 전기기사 · 산업안전기사 · 전기기능사 · 선박 기능사 등 산업 기술 자격</div>
+        <div class="stat-num-big">4<span class="stat-num-suffix">종</span></div>
+        <div class="stat-label-big">국가기술자격 보유</div>
+        <div class="stat-meta">보유 인원 <strong>2명</strong></div>
+        <div class="stat-sub">전기공사기사 · 전기기사 · 산업안전기사 · 전기기능사</div>
       </div>
       <div class="stat-item">
-        <div class="stat-keyword">전문</div>
-        <div class="stat-label-big">핵심 인력 운영</div>
-        <div class="stat-sub">현장 엔지니어 · 기술영업 · 사원·대리급 정비 인력으로 구성</div>
+        <div class="stat-num-big">ISO 3<span class="stat-num-suffix">종</span></div>
+        <div class="stat-label-big">기업 인증·면허</div>
+        <div class="stat-meta">회사가 보유한 인증·등록</div>
+        <div class="stat-sub">ISO 9001 · 14001 · 45001 인증, 전기공사업 등록, 항만운송관련사업(선박수리업) 등록 등</div>
+        <a class="stat-link" href="/about/certifications/">인증·자격 페이지에서 보기 →</a>
       </div>
     </div>
     <p class="quals-note">
-      ※ 위에 표시된 이수증·자격증은 핵심 인력의 <strong>대표 자격</strong>입니다.
-      이 외에도 사원·대리급 인력이 CAT 공인 교육과 산업 기술 자격을 다수 보유하고 있습니다.<br>
+      ※ 교육 이수·국가기술자격 수치는 이 페이지에 게시한 핵심 인력 4명의 이수증·자격증만 집계했습니다. 한 사람이 여러 교육과정을 이수한 경우 이수 건수에는 과정마다 1건씩, 이수 인원에는 1명으로 계산했으며, 자격 종류는 중복을 제외한 수입니다.<br>
+      ※ 이 외에도 사원·대리급 인력이 CAT 기술교육 이수증과 산업 기술 자격을 다수 보유하고 있으며, 위 수치에는 포함하지 않았습니다.<br>
       ※ 이수증·자격증 이미지는 보안을 위해 가공된 썸네일이며, 원본 인증서는 NDA 후 제공 가능합니다.
     </p>
   </div>
@@ -1223,7 +1286,7 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
   <div class="cta-inner">
     <div class="cta-eyebrow">기술 상담</div>
     <h2 class="cta-title">현장 전문가에게<br><em>직접 상담받으세요</em></h2>
-    <p class="cta-sub">검증된 기술력과 현장 경험을 가진 CAT 공인 엔지니어가 직접 답변 드립니다.</p>
+    <p class="cta-sub">Caterpillar 공식 기술교육을 이수하고 현장 경험을 쌓은 엔지니어가 직접 답변 드립니다.</p>
     <div class="cta-actions">
       <a href="tel:0616421247" class="btn btn-primary">
         전화 상담하기 (061-642-1247)

@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.samsuneng.co.kr/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://www.samsuneng.co.kr/contact/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://www.samsuneng.co.kr/services/maintenance/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -102,6 +102,7 @@
   </url>
   <url>
     <loc>https://www.samsuneng.co.kr/about/performance/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -112,6 +113,7 @@
   </url>
   <url>
     <loc>https://www.samsuneng.co.kr/about/tech/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

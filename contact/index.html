@@ -6,24 +6,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" crossorigin="anonymous">
-<title>견적·정기점검·고장 진단 문의 | SAMSUN 삼선엔지니어링</title>
-<meta name="description" content="발전기·엔진 견적, 비상발전기 정기점검, 디젤엔진 고장 진단, 산업용 발전기 임대, 시공, 정품 부품 조달 문의. CAT 공인 딜러 SAMSUN이 영업일 24시간 내 회신해 드립니다. 35년 현장 경험, 여수 본사 기반 전국 출장 대응.">
+<title>발전기·엔진 견적 및 정비 문의 | SAMSUN 삼선엔지니어링</title>
+<meta name="description" content="비상발전기 및 선박용 디젤엔진의 신규 공급, 정기점검, 고장 진단, 오버홀, 임대 및 부품 조달을 상담해 드립니다. 여수 소재 발전기·엔진 전문기업 삼선엔지니어링에 문의하세요.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.samsuneng.co.kr/contact/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.samsuneng.co.kr/contact/">
-<meta property="og:title" content="견적·정기점검·고장 진단 문의 | SAMSUN 삼선엔지니어링">
-<meta property="og:description" content="발전기·엔진 운영의 모든 단계 — 견적·정기점검·고장 진단·임대·시공·부품 조달. CAT 공인 딜러 SAMSUN이 영업일 24시간 내 회신해 드립니다.">
+<meta property="og:title" content="발전기·엔진 견적 및 정비 문의 | SAMSUN 삼선엔지니어링">
+<meta property="og:description" content="비상발전기 및 선박용 디젤엔진의 신규 공급, 정기점검, 고장 진단, 오버홀, 임대 및 부품 조달을 상담해 드립니다. 여수 소재 발전기·엔진 전문기업 삼선엔지니어링에 문의하세요.">
 <meta property="og:image" content="https://www.samsuneng.co.kr/og-image.jpg">
 <meta property="og:image:secure_url" content="https://www.samsuneng.co.kr/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="견적·정기점검·고장 진단 문의 | SAMSUN 삼선엔지니어링">
+<meta property="og:image:alt" content="발전기·엔진 견적 및 정비 문의 | SAMSUN 삼선엔지니어링">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="견적·정기점검·고장 진단 문의 | SAMSUN 삼선엔지니어링">
+<meta name="twitter:title" content="발전기·엔진 견적 및 정비 문의 | SAMSUN 삼선엔지니어링">
 <meta name="twitter:image" content="https://www.samsuneng.co.kr/og-image.jpg">
 
 <style>
@@ -322,30 +322,50 @@ h1, h2, h3, h4, h5, h6,
 .contact-hero h1 {
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.5px;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.1rem;
 }
 .contact-hero h1 em {
   color: var(--cat-yellow);
   font-style: normal;
 }
-.contact-hero .hero-services {
-  display: inline-block;
+/* 설명 문구: 메인 카피보다 한 단계 낮은 위계. 구(句) 단위로만 줄이 바뀌도록 span을 inline-block 처리 */
+.contact-hero .lead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.78);
+  max-width: 780px;
+  margin: 0;
+}
+.contact-hero .lead span { display: inline-block; }
+/* 문의 가능 항목: 글자 목록 + 작은 옐로 표시점 (버튼처럼 보이지 않게, 항목 단위로 줄바꿈) */
+.contact-hero .hero-topics {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  max-width: 780px;
+  margin: 1.6rem 0 0;
+  padding: 1.2rem 0 0;
+  border-top: 1px solid rgba(255,255,255,0.16);
+}
+.contact-hero .hero-topics li {
+  position: relative;
+  padding-left: 15px;
   font-size: 15px;
   font-weight: 700;
-  color: var(--cat-yellow);
-  background: rgba(255, 196, 0, 0.08);
-  padding: 8px 18px;
-  margin: 0 0 1.5rem;
-  letter-spacing: 0.5px;
-  border-left: 2px solid var(--cat-yellow);
+  color: rgba(255,255,255,0.92);
+  letter-spacing: -0.1px;
+  white-space: nowrap;
 }
-.contact-hero .lead {
-  font-size: 16px;
-  line-height: 1.75;
-  color: rgba(255,255,255,0.75);
-  max-width: 780px;
+.contact-hero .hero-topics li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  width: 6px; height: 6px;
+  margin-top: -3px;
+  background: var(--cat-yellow);
 }
 
 /* ─── 본문 레이아웃 (2컬럼) ─── */
@@ -385,6 +405,65 @@ h1, h2, h3, h4, h5, h6,
   font-size: 14px;
   color: var(--cat-gray3);
   line-height: 1.7;
+}
+/* 문의 양식 안내 문구 + 이메일 링크 */
+.form-card-header .form-guide {
+  color: var(--cat-gray4);
+  line-height: 1.75;
+}
+.form-card-header .form-guide strong {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cat-black);
+  margin-bottom: 2px;
+}
+.form-card-header .form-guide span { display: inline-block; }
+.form-card-header .form-guide-mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 0.7rem;
+}
+.form-card-header .form-guide-mail span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--cat-gray3);
+}
+.form-card-header .form-guide-mail a {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cat-black);
+  text-decoration: underline;
+  text-decoration-color: var(--cat-yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  word-break: break-all;
+}
+.form-card-header .form-guide-mail a:hover { background: #fffbe6; }
+/* 회신 시간 안내 (사이트 공통 문구) — 핵심 구절만 굵게, 줄이 바뀌어도 구절은 끊기지 않게 */
+.form-card-header .reply-note {
+  margin-top: 1.3rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--cat-gray1);
+  border-left: 3px solid var(--cat-yellow);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--cat-gray4);
+  word-break: keep-all;
+  text-wrap: balance; /* 두 줄이 될 때 마지막 줄에 한 단어만 남지 않게 (미지원 브라우저는 일반 줄바꿈) */
+}
+.reply-note strong,
+.form-note strong {
+  font-weight: 800;
+  color: var(--cat-black);
+  white-space: nowrap;
+}
+.submit-msg b {
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 /* ─── 폼 섹션 그룹 ─── */
@@ -835,6 +914,11 @@ h1, h2, h3, h4, h5, h6,
 
 @media (max-width: 640px) {
   .contact-hero { padding: 3rem 1rem 2rem; }
+  /* 메인 카피 두 문장이 각각 한 줄에 들어가도록 화면 폭에 맞춰 글자 크기 조정 */
+  .contact-hero h1 { font-size: clamp(1.25rem, 7.2vw, 2rem); letter-spacing: -0.6px; }
+  .contact-hero .lead { font-size: 15px; }
+  .contact-hero .hero-topics { display: grid; grid-template-columns: repeat(3, max-content); gap: 10px 24px; margin-top: 1.3rem; padding-top: 1.1rem; }
+  .contact-hero .hero-topics li { font-size: 14px; }
   .contact-body { padding: 2.5rem 1rem; }
   .form-card { padding: 1.8rem 1.4rem; }
   .form-row,
@@ -1080,14 +1164,19 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
 <section class="contact-hero">
   <div class="contact-hero-inner">
     <span class="label">CONTACT US</span>
-    <h1>발전기·엔진 운영 중<br><em>어떤 도움이 필요하신가요?</em></h1>
-    <p class="hero-services">
-      견적 · 정기점검 · 고장 진단 · 임대 · 시공 · 부품 조달
-    </p>
+    <h1>발전기·엔진에 관한 모든 문의,<br><em>삼선엔지니어링과 함께하세요.</em></h1>
     <p class="lead">
-      35년 현장 경험을 가진 SAMSUN이 영업일 24시간 내 회신해 드립니다.<br>
-      CAT 공인 딜러로서 Cummins · MTU · Volvo · Yanmar · Doosan 등 다양한 브랜드 장비도 함께 대응합니다.
+      <span>신규 도입부터 정기점검,</span> <span>고장 진단 및 유지보수까지</span><br>
+      <span>현장 경험을 갖춘 전문 엔지니어가</span> <span>상담해 드립니다.</span>
     </p>
+    <ul class="hero-topics" aria-label="문의 가능 항목">
+      <li>견적 문의</li>
+      <li>정기점검</li>
+      <li>고장 진단</li>
+      <li>임대</li>
+      <li>설치공사</li>
+      <li>부품 조달</li>
+    </ul>
   </div>
 </section>
 
@@ -1099,7 +1188,13 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
     <div class="form-card">
       <div class="form-card-header">
         <h2>문의 폼 작성하기</h2>
-        <p>아는 내용만 적어주셔도 괜찮습니다. 설비 정보가 정확하지 않아도, 모델명·현장 사진·증상 중 확인 가능한 것만 남겨주시면 담당자가 검토 후 연락드립니다.</p>
+        <p class="form-guide">
+          <strong>설비 정보가 정확하지 않아도 괜찮습니다.</strong><br>
+          <span>제조사, 모델명, 증상 등</span> <span>확인 가능한 정보만 작성해 주세요.</span><br>
+          <span>현장 사진이나 도면은 이메일로 보내주시면</span> <span>보다 정확한 검토가 가능합니다.</span>
+        </p>
+        <p class="form-guide-mail"><span>이메일</span><a href="mailto:samsun3618@hanmail.net">samsun3618@hanmail.net</a></p>
+        <p class="reply-note">문의하신 내용은 담당자가 검토하여 <strong>영업일 기준 24시간 이내</strong>에 회신드립니다.</p>
       </div>
 
       <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
@@ -1281,7 +1376,7 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
             문의 접수하기 →
           </button>
           <div class="form-note">
-            영업일 24시간 내 회신.<br>
+            문의하신 내용은 담당자가 검토하여 <strong>영업일 기준 24시간 이내</strong>에 회신드립니다.<br>
             영업·광고 문의는 답변드리지 않습니다.
           </div>
         </div>
@@ -1289,7 +1384,7 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
         <!-- 제출 메시지 (성공/실패) -->
         <div class="submit-msg success" id="successMsg">
           <strong>✓ 문의가 접수되었습니다.</strong>
-          담당자가 검토 후 회신드릴 예정입니다. 영업일 24시간 내 회신을 목표로 하고 있으며, 긴급한 사안은 061-642-1247로 전화 주시면 즉시 응대 가능합니다.
+          문의하신 내용은 담당자가 검토하여 <b>영업일 기준 24시간 이내</b>에 회신드립니다. 긴급한 사안은 061-642-1247로 전화 주시면 즉시 응대 가능합니다.
         </div>
         <div class="submit-msg error" id="errorMsg">
           <strong>⚠️ 일시적인 오류가 발생했습니다.</strong>

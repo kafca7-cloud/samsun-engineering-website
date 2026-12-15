@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" crossorigin="anonymous">
 <title>주요 실적 · 35년 발전기 정비 경험 | SAMSUN 삼선엔지니어링</title>
-<meta name="description" content="여수 본사 ㈜삼선엔지니어링의 35년 발전기·엔진 정비 실적. CAT 공인 딜러(HAEIN 산하)로 포스코·금호석유화학·한국바스프·OCI·서부발전 등 주요 산업체 비상발전기 정기점검·수리·부품 공급 수행. 석유화학·플랜트·철강·공공·해상 분야 거래.">
+<meta name="description" content="여수 본사 ㈜삼선엔지니어링의 35년 발전기·엔진 정비 실적. CAT 공인 딜러(HAEIN 산하)로 포스코·금호석유화학·한국바스프·OCI·한국서부발전 등 주요 산업체 비상발전기 정기점검·수리·부품 공급 수행. 석유화학·플랜트·철강·공공·해상 분야 거래.">
 <meta name="keywords" content="여수 비상발전기 정비, CAT 발전기 정비, 비상발전기 점검 업체, 디젤엔진 수리, 발전기 정기점검, 산업용 발전기 부품, 석유화학 발전기 정비, 발전기 MRO">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.samsuneng.co.kr/about/performance/">
@@ -436,6 +436,38 @@ h1, h2, h3, h4, h5, h6,
 }
 
 
+/* ─── 섹션 머리말 ─── */
+.section-intro {
+  margin-bottom: 2.5rem;
+}
+.section-intro .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px; font-weight: 700;
+  color: var(--cat-black); letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.section-intro .eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px; height: 2px;
+  background: var(--cat-yellow);
+}
+.section-intro .section-title {
+  font-size: 28px; font-weight: 800;
+  color: var(--cat-black); letter-spacing: -0.4px;
+  margin: 0 0 1rem; padding: 0; border: none;
+  line-height: 1.3;
+}
+.section-intro .section-lead {
+  font-size: 15px; line-height: 1.8;
+  color: var(--cat-gray4, #555);
+  max-width: 760px; margin: 0;
+  word-break: keep-all;
+}
+
 /* ─── 연도별 주요 프로젝트 (표/카드 하이브리드) ─── */
 .projects-section {
   background: var(--cat-gray1, #f5f5f5);
@@ -477,27 +509,13 @@ h1, h2, h3, h4, h5, h6,
   align-items: center;
   gap: 8px;
 }
-.status-dot {
-  display: inline-block;
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--cat-yellow);
-}
-.status-dot.live {
-  animation: pulse-dot 2s infinite;
-}
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.3); }
-}
-
 /* 표 (데스크탑 — 5컬럼) */
 .projects-table {
   width: 100%;
 }
 .projects-thead {
   display: grid;
-  grid-template-columns: 110px 1.4fr 1.6fr 1fr 80px;
+  grid-template-columns: 110px 1.4fr 1.6fr 1fr 96px;
   gap: 0;
   background: var(--cat-gray1, #f5f5f5);
   border-bottom: 2px solid var(--cat-border);
@@ -512,7 +530,7 @@ h1, h2, h3, h4, h5, h6,
 }
 .projects-row {
   display: grid;
-  grid-template-columns: 110px 1.4fr 1.6fr 1fr 80px;
+  grid-template-columns: 110px 1.4fr 1.6fr 1fr 96px;
   gap: 0;
   border-bottom: 1px solid var(--cat-border);
   transition: background 0.15s;
@@ -529,6 +547,12 @@ h1, h2, h3, h4, h5, h6,
   align-items: center;
   letter-spacing: -0.1px;
 }
+.projects-row > div:nth-child(2) {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.projects-row > div:nth-child(2) br { display: none; }
 .projects-row strong {
   font-weight: 700;
   color: var(--cat-black);
@@ -561,11 +585,18 @@ h1, h2, h3, h4, h5, h6,
   font-weight: 800;
   padding: 3px 9px;
   letter-spacing: 0.3px;
+  white-space: nowrap;
 }
 .status-badge.done {
   background: rgba(40, 130, 60, 0.1);
   color: #287d3c;
   border-left: 2px solid #287d3c;
+}
+/* 진행 중인 프로젝트는 연도 제목이 아니라 해당 행의 상태 칸에 이 배지를 쓴다 */
+.status-badge.ongoing {
+  background: rgba(255, 196, 0, 0.18);
+  color: #5c4700;
+  border-left: 2px solid var(--cat-yellow);
 }
 
 /* 하단 안내 */
@@ -598,34 +629,42 @@ h1, h2, h3, h4, h5, h6,
   /* 헤더 숨김, 행이 카드처럼 동작 */
   .projects-thead { display: none; }
   
+  /* 카드 구성 — 1행: 산업군(좌) + 상태(우) / 2행: 고객·현장 / 3행: 주요 업무 / 4행: 장비·대상 */
   .projects-row {
-    display: block;
-    padding: 1.2rem 1.2rem 0.8rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 1.1rem 1.2rem 1.05rem;
     border-bottom: 1px solid var(--cat-border);
     background: var(--cat-white);
   }
   .projects-row > div {
     display: block;
-    padding: 6px 0;
+    grid-column: 1 / -1;
+    padding: 0;
     font-size: 14px;
     border: none;
   }
-  /* 각 셀 앞에 라벨 표시 (data-label 활용) */
-  .projects-row > div::before {
-    content: attr(data-label) ' · ';
-    font-size: 10px;
-    font-weight: 800;
-    color: var(--cat-gray3);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-right: 6px;
+  .projects-row > div:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .projects-row > div:nth-child(5) { grid-column: 2; grid-row: 1; justify-self: end; }
+  .projects-row > div:nth-child(2) {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--cat-border);
+    font-size: 16px;
+    line-height: 1.45;
   }
-  /* 산업군 셀은 라벨 숨김 (태그가 자체적으로 표현) */
-  .projects-row > div:first-child::before { display: none; }
-  .projects-row > div:first-child {
-    padding-bottom: 10px;
-    margin-bottom: 6px;
-    border-bottom: 1px dashed var(--cat-border);
+  .projects-row > div:nth-child(2) .site { margin-left: 8px; font-size: 13px; }
+  .projects-row > div:nth-child(3) { margin-top: 5px; font-size: 14.5px; color: var(--cat-black); }
+  .projects-row > div:nth-child(4) { margin-top: 6px; font-size: 13px; color: var(--cat-gray4, #555); }
+  /* 장비·대상 칸만 라벨 유지 (P-2960C·연구1호처럼 값만으로는 뜻을 알기 어려운 경우가 있어서) */
+  .projects-row > div:nth-child(4)::before {
+    content: attr(data-label);
+    margin-right: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cat-gray3);
+    letter-spacing: 0.3px;
   }
 }
 </style>
@@ -898,7 +937,7 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
     <h1>35년 현장이 증명하는 정비 실적</h1>
     <p class="lead">
       ㈜삼선엔지니어링은 1990년 설립 이래 <strong>여수 본사를 거점으로 산업 현장의 발전기·엔진 정비</strong>를 수행해 왔습니다.
-      포스코(광양·포항)·금호석유화학·한국바스프·OCI·서부발전 등 주요 산업체와
+      포스코(광양·포항)·금호석유화학·한국바스프·OCI·한국서부발전 등 주요 산업체와
       국립공원공단·해양수산부·관세청 등 공공기관 프로젝트를 통해
       현장 기반 정비 경험을 축적해 왔습니다.
     </p>
@@ -924,7 +963,7 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
     </div>
     <div class="stat-card">
       <div class="stat-num">CAT</div>
-      <div class="stat-label">공식 인증 딜러 (HAEIN 산하)</div>
+      <div class="stat-label">공인 딜러 (HAEIN 산하)</div>
     </div>
     <div class="stat-card">
       <div class="stat-num">전국</div>
@@ -940,15 +979,23 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
       <h2 class="section-title">연도별 주요 프로젝트</h2>
       <p class="section-lead">
         연도별 대표 프로젝트를 산업군·고객·작업 내용 기준으로 정리했습니다.
-        포스코·금호석유화학·바스프·OCI 등 주요 산업체와 국립공원공단·해양수산부·관세청 등 공공기관 프로젝트를 수행해 왔습니다.
+        포스코·금호석유화학·한국바스프·OCI 등 주요 산업체와 국립공원공단·해양수산부·관세청 등 공공기관 프로젝트를 수행해 왔습니다.
       </p>
     </div>
 
+    <!--
+      [표기 규칙]
+      · 연도 제목(year-meta)은 모든 연도에 "주요 프로젝트"만 적는다. 연도 전체에 '진행 중' 같은 상태를 붙이지 않는다.
+      · 진행 여부는 프로젝트(행)마다 마지막 "상태" 칸에 적는다.
+          완료    → <span class="status-badge done">완료</span>
+          진행 중 → <span class="status-badge ongoing">진행 중</span>
+      · 작업 명칭은 "오버홀"로 통일(O/H 표기 사용 안 함), 고객사는 공식 명칭(예: 한국서부발전, 한국바스프)으로 적는다.
+    -->
     <!-- ============ 2026년 ============ -->
     <div class="year-block-new">
       <div class="year-header">
         <div class="year-num">2026</div>
-        <div class="year-meta"><span class="status-dot live"></span>진행 중 · 주요 프로젝트</div>
+        <div class="year-meta">주요 프로젝트</div>
       </div>
       <div class="projects-table" role="table" aria-label="2026년 주요 프로젝트">
         <div class="projects-thead">
@@ -974,7 +1021,7 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
         </div>
         <div class="projects-row">
           <div data-label="산업군"><span class="cat-tag cat-power">발전·플랜트</span></div>
-          <div data-label="고객 / 현장"><strong>서부발전</strong><br><span class="site">평택발전본부</span></div>
+          <div data-label="고객 / 현장"><strong>한국서부발전</strong><br><span class="site">평택발전본부</span></div>
           <div data-label="주요 업무">발전기 오버홀</div>
           <div data-label="장비 / 대상">발전기</div>
           <div data-label="상태"><span class="status-badge done">완료</span></div>
@@ -1006,14 +1053,14 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
         <div class="projects-row">
           <div data-label="산업군"><span class="cat-tag cat-steel">철강·제조</span></div>
           <div data-label="고객 / 현장"><strong>포스코</strong><br><span class="site">광양 2화성</span></div>
-          <div data-label="주요 업무">O/H 부품 납품</div>
-          <div data-label="장비 / 대상">O/H 부품</div>
+          <div data-label="주요 업무">오버홀 부품 납품</div>
+          <div data-label="장비 / 대상">오버홀 부품</div>
           <div data-label="상태"><span class="status-badge done">완료</span></div>
         </div>
         <div class="projects-row">
           <div data-label="산업군"><span class="cat-tag cat-chem">석유화학</span></div>
           <div data-label="고객 / 현장"><strong>OCI</strong><br><span class="site">군산</span></div>
-          <div data-label="주요 업무">펌프엔진 O/H 작업</div>
+          <div data-label="주요 업무">펌프엔진 오버홀 작업</div>
           <div data-label="장비 / 대상">펌프엔진</div>
           <div data-label="상태"><span class="status-badge done">완료</span></div>
         </div>
@@ -1096,21 +1143,21 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
         <div class="projects-row">
           <div data-label="산업군"><span class="cat-tag cat-steel">철강·제조</span></div>
           <div data-label="고객 / 현장"><strong>포스코</strong></div>
-          <div data-label="주요 업무">정기점검 및 O/H</div>
+          <div data-label="주요 업무">정기점검 및 오버홀</div>
           <div data-label="장비 / 대상">EDG, 소방펌프 엔진</div>
           <div data-label="상태"><span class="status-badge done">완료</span></div>
         </div>
         <div class="projects-row">
           <div data-label="산업군"><span class="cat-tag cat-chem">석유화학</span></div>
           <div data-label="고객 / 현장"><strong>롯데케미칼</strong></div>
-          <div data-label="주요 업무">비상발전기 O/H</div>
+          <div data-label="주요 업무">비상발전기 오버홀</div>
           <div data-label="장비 / 대상">CAT&nbsp;3516B</div>
           <div data-label="상태"><span class="status-badge done">완료</span></div>
         </div>
         <div class="projects-row">
           <div data-label="산업군"><span class="cat-tag cat-chem">석유화학</span></div>
           <div data-label="고객 / 현장"><strong>한화솔루션</strong></div>
-          <div data-label="주요 업무">비상발전기 O/H</div>
+          <div data-label="주요 업무">비상발전기 오버홀</div>
           <div data-label="장비 / 대상">발전기 설비</div>
           <div data-label="상태"><span class="status-badge done">완료</span></div>
         </div>
@@ -1143,7 +1190,7 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
   <div class="cta-inner">
     <div class="cta-eyebrow">프로젝트 문의</div>
     <h2 class="cta-title">유사 프로젝트 상담받아 보세요</h2>
-    <p class="cta-sub">비상발전기, 산업용 엔진, 해상 엔진 등 다양한 분야의 정비·O/H 경험을 보유하고 있습니다.</p>
+    <p class="cta-sub">비상발전기, 산업용 엔진, 해상 엔진 등 다양한 분야의 정비·오버홀 경험을 보유하고 있습니다.</p>
     <div class="cta-actions">
       <a href="tel:0616421247" class="btn btn-primary">
         전화 상담하기 (061-642-1247)

@@ -1046,85 +1046,109 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
 
 <!-- ============ CAT Connect · CVA (원격 모니터링) ============
      출처: HAEIN 배포 「CAT Connect 엔진 및 발전기 원격 관리 시스템」 안내 자료.
-     등급별 제공 사항·모니터링 항목 수·프로모션 조건이 바뀌면 이 섹션의 표와 문구를 함께 고칠 것 -->
+     등급별 제공 사항·모니터링 항목 수·프로모션 조건이 바뀌면 이 섹션의 표와 문구를 함께 고칠 것.
+     프로모션은 '무료 제공'으로 단정하지 않는다 — '무료 적용 대상' + '현장 확인·계약 체결 후 확정' 조건을 함께 표기 -->
 <style>
-  .connect-section { background: var(--cat-black); color: var(--cat-white); }
-  .connect-section .sec-title { color: var(--cat-white); }
-  .connect-section .sec-lead { color: rgba(255,255,255,0.72); }
-  .connect-section .sec-lead strong { color: var(--cat-white); }
-  .cc-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
-  .cc-card { background: rgba(255,255,255,0.05); border-top: 3px solid var(--cat-yellow); padding: 1.7rem 1.3rem; }
-  .cc-card .cc-num { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--cat-yellow); margin-bottom: 0.9rem; }
-  .cc-card h3 { font-size: 16px; font-weight: 800; color: var(--cat-white); margin: 0 0 0.6rem; letter-spacing: -0.3px; line-height: 1.4; }
-  .cc-card p { font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,0.7); margin: 0; word-break: keep-all; }
-  .cc-subhead { margin: 3rem 0 1.1rem; padding-left: 12px; border-left: 4px solid var(--cat-yellow); font-size: 18px; font-weight: 800; color: var(--cat-white); letter-spacing: -0.3px; line-height: 1.3; }
+  .connect-section { background: var(--cat-white); border-top: 1px solid var(--cat-border); }
+  .cc-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .cc-card { display: flex; align-items: flex-start; gap: 16px; background: var(--cat-gray1); padding: 1.5rem 1.6rem; }
+  .cc-card .cc-num { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; font-size: 14px; font-weight: 800; letter-spacing: 0.5px; color: var(--cat-yellow); background: var(--cat-black); }
+  .cc-card .cc-body { min-width: 0; }
+  .cc-card h3 { font-size: 16px; font-weight: 800; color: var(--cat-black); margin: 0 0 0.4rem; letter-spacing: -0.3px; line-height: 1.4; }
+  .cc-card p { font-size: 13.5px; line-height: 1.65; color: var(--cat-gray4); margin: 0; word-break: keep-all; text-wrap: balance; }
+  .cc-subhead { margin: 3rem 0 1.1rem; padding-left: 12px; border-left: 4px solid var(--cat-yellow); font-size: 18px; font-weight: 800; color: var(--cat-black); letter-spacing: -0.3px; line-height: 1.3; }
   .cc-table-wrap { overflow-x: auto; }
-  .cc-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
-  .cc-table th, .cc-table td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,0.12); word-break: keep-all; }
-  .cc-table thead th { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; color: var(--cat-black); background: var(--cat-yellow); border-bottom: none; }
-  .cc-table thead th:first-child { color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.1); }
-  .cc-table tbody th { width: 30%; font-weight: 700; color: rgba(255,255,255,0.92); background: rgba(255,255,255,0.04); }
-  .cc-table tbody th small { display: block; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.55); }
-  .cc-table td { width: 35%; color: rgba(255,255,255,0.8); }
-  .cc-table td.no { color: rgba(255,255,255,0.4); }
-  .cc-params { margin-top: 1rem; border: 1px solid rgba(255,255,255,0.14); }
-  .cc-params summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 14px 16px; font-size: 14px; font-weight: 700; color: var(--cat-white); cursor: pointer; list-style: none; word-break: keep-all; }
+  .cc-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; border: 1px solid var(--cat-gray2); }
+  .cc-table th, .cc-table td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--cat-gray2); word-break: keep-all; }
+  .cc-table thead th { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; color: var(--cat-white); background: var(--cat-black); border-bottom: none; }
+  .cc-table thead th:last-child { color: var(--cat-yellow); }
+  .cc-table tbody th { width: 30%; font-weight: 700; color: var(--cat-black); background: var(--cat-gray1); }
+  .cc-table tbody th small { display: block; font-size: 12px; font-weight: 500; color: var(--cat-gray3); }
+  .cc-table td { width: 35%; color: var(--cat-gray5); }
+  .cc-table td small { color: var(--cat-gray4); }
+  .cc-table td.no { color: var(--cat-gray3); }
+  .cc-table tbody tr:last-child th, .cc-table tbody tr:last-child td { border-bottom: none; }
+  .cc-params { margin-top: 1rem; border: 1px solid var(--cat-gray2); }
+  .cc-params summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 14px 16px; font-size: 14px; font-weight: 700; color: var(--cat-black); cursor: pointer; list-style: none; word-break: keep-all; }
   .cc-params summary::-webkit-details-marker { display: none; }
-  .cc-params summary::after { content: '+'; flex-shrink: 0; font-size: 18px; font-weight: 800; line-height: 1; color: var(--cat-yellow); }
+  .cc-params summary::after { content: '+'; flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; font-size: 16px; font-weight: 800; line-height: 1; color: var(--cat-black); background: var(--cat-yellow); }
   .cc-params[open] summary::after { content: '\2212'; }
   .cc-params dl { display: grid; grid-template-columns: 190px 1fr; gap: 0.9rem 1.2rem; margin: 0; padding: 0.4rem 16px 1.2rem; font-size: 13.5px; line-height: 1.7; }
-  .cc-params dt { font-weight: 800; color: var(--cat-white); }
-  .cc-params dd { margin: 0; color: rgba(255,255,255,0.72); word-break: keep-all; }
-  .cc-cva { margin-top: 3rem; padding: 1.9rem 1.8rem; background: rgba(255,196,0,0.08); border-left: 4px solid var(--cat-yellow); }
-  .cc-cva h3 { font-size: 18px; font-weight: 800; color: var(--cat-white); margin: 0 0 0.7rem; letter-spacing: -0.3px; line-height: 1.4; word-break: keep-all; }
-  .cc-cva > p { font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.75); margin: 0 0 1.3rem; word-break: keep-all; }
+  .cc-params dt { font-weight: 800; color: var(--cat-black); }
+  .cc-params dd { margin: 0; color: var(--cat-gray4); word-break: keep-all; }
+  .cc-cva { margin-top: 3rem; border-left: 5px solid var(--cat-yellow); }
+  .cc-cva-offer { padding: 2.1rem 2rem 2.2rem; background: var(--cat-black); color: var(--cat-white); }
+  .cc-cva-label { font-size: 11px; font-weight: 800; letter-spacing: 3px; color: var(--cat-yellow); margin-bottom: 0.8rem; }
+  .cc-cva-offer h3 { font-size: 20px; font-weight: 800; color: var(--cat-white); margin: 0 0 0.7rem; letter-spacing: -0.3px; line-height: 1.4; word-break: keep-all; }
+  .cc-cva-offer > p { font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.75); margin: 0 0 1.4rem; word-break: keep-all; }
   .cc-cva-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin: 0; padding: 0; }
-  .cc-cva-list li { background: rgba(0,0,0,0.45); padding: 1.1rem 1.2rem; }
-  .cc-cva-list strong { display: block; font-size: 14.5px; font-weight: 800; color: var(--cat-white); margin-bottom: 0.3rem; letter-spacing: -0.2px; word-break: keep-all; }
-  .cc-cva-list span { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.68); word-break: keep-all; }
-  .connect-section .sec-note { color: rgba(255,255,255,0.5); }
-  .connect-section .cc-link { display: inline-block; margin-top: 1.4rem; font-size: 14px; font-weight: 800; color: var(--cat-yellow); border-bottom: 1px solid rgba(255,196,0,0.5); padding-bottom: 2px; }
-  .connect-section .cc-link:hover { border-bottom-color: var(--cat-yellow); }
-  @media (max-width: 900px) { .cc-cards { grid-template-columns: repeat(2, 1fr); } .cc-cva-list { grid-template-columns: 1fr; } }
+  .cc-cva-list li { background: rgba(255,255,255,0.09); padding: 1.1rem 1.2rem; }
+  .cc-cva-list strong { display: block; font-size: 14.5px; font-weight: 800; color: var(--cat-white); margin-bottom: 0.3rem; letter-spacing: -0.2px; word-break: keep-all; text-wrap: balance; }
+  .cc-cva-list li > span { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.7); word-break: keep-all; }
+  .cc-cva-terms { padding: 1.6rem 2rem 1.8rem; background: var(--cat-gray1); }
+  .cc-cva-terms h4 { font-size: 15.5px; font-weight: 800; color: var(--cat-black); margin: 0 0 1rem; letter-spacing: -0.3px; line-height: 1.45; word-break: keep-all; text-wrap: balance; }
+  .cc-terms-steps { list-style: none; counter-reset: cc-step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin: 0; padding: 0; }
+  .cc-terms-steps li { counter-increment: cc-step; display: flex; align-items: flex-start; gap: 12px; background: var(--cat-white); padding: 1rem 1.1rem; }
+  .cc-terms-steps li::before { content: counter(cc-step); flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 1px; font-size: 13px; font-weight: 900; color: var(--cat-black); background: var(--cat-yellow); }
+  .cc-terms-steps strong { display: block; font-size: 14.5px; font-weight: 800; color: var(--cat-black); margin-bottom: 0.2rem; letter-spacing: -0.2px; word-break: keep-all; }
+  .cc-terms-steps div > span { display: block; font-size: 13px; line-height: 1.6; color: var(--cat-gray4); word-break: keep-all; text-wrap: balance; }
+  .cc-nb { white-space: nowrap; }
+  .connect-section .sec-note > span { display: inline-block; }
+  .cc-cta-row { margin-top: 2.2rem; text-align: center; }
+  .cc-link { display: inline-flex; align-items: center; gap: 10px; background: var(--cat-black); color: var(--cat-yellow); padding: 14px 28px; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; text-decoration: none; border-left: 4px solid var(--cat-yellow); transition: gap 0.2s; }
+  .cc-link:hover { gap: 14px; }
+  @media (max-width: 900px) { .cc-terms-steps { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .cc-cva-list { grid-template-columns: 1fr; gap: 0.6rem; } .cc-cva-list li { padding: 0.9rem 1.1rem; } }
   @media (max-width: 620px) {
     .cc-cards { grid-template-columns: 1fr; }
+    .cc-card { gap: 14px; padding: 1.3rem 1.2rem; }
     .cc-table { font-size: 12.5px; }
     .cc-table th, .cc-table td { padding: 10px 10px; }
     .cc-table tbody th { width: 34%; }
     .cc-table td { width: 33%; }
     .cc-params dl { grid-template-columns: 1fr; gap: 0.2rem 0; }
     .cc-params dd { margin-bottom: 0.7rem; }
-    .cc-cva { padding: 1.5rem 1.2rem; }
+    .cc-cva-offer { padding: 1.7rem 1.2rem 1.6rem; }
+    .cc-cva-offer h3 { font-size: 18px; }
+    .cc-cva-terms { padding: 1.4rem 1.2rem 1.5rem; }
   }
 </style>
 <section class="sec connect-section" id="cat-connect">
   <div class="sec-inner">
     <div class="sec-head reveal">
-      <span class="sec-eyebrow on-yellow">CAT CONNECT · CVA</span>
+      <span class="sec-eyebrow on-dark">CAT CONNECT · CVA</span>
       <h2 class="sec-title">정기점검 사이에도 <em>원격으로 설비 상태를 확인</em>할 수 있습니다</h2>
       <p class="sec-lead"><strong>CAT Connect</strong>는 Caterpillar 엔진·발전기의 원격 관리 시스템입니다. 비전링크(VisionLink)에서 설비 상태와 경보, 연료, 가동 시간을 PC와 모바일 앱으로 확인할 수 있어, 다음 점검 전에 정비가 필요한 사항을 미리 파악할 수 있습니다.</p>
     </div>
 
     <div class="cc-cards">
       <div class="cc-card reveal" data-d="1">
-        <div class="cc-num">01 · MONITORING</div>
-        <h3>실시간 상태 모니터링</h3>
-        <p>엔진과 발전기의 상태를 지속적으로 모니터링하고, 경보와 이벤트를 원격으로 확인합니다.</p>
+        <div class="cc-num">01</div>
+        <div class="cc-body">
+          <h3>실시간 상태 모니터링</h3>
+          <p>엔진과 발전기의 상태를 지속적으로 모니터링하고, 경보와 이벤트를 원격으로 확인합니다.</p>
+        </div>
       </div>
       <div class="cc-card reveal" data-d="2">
-        <div class="cc-num">02 · PREVENTIVE</div>
-        <h3>예방정비 연계</h3>
-        <p>정비가 필요한 사항을 사전에 파악해 예방정비 일정에 반영합니다.</p>
+        <div class="cc-num">02</div>
+        <div class="cc-body">
+          <h3>예방정비 연계</h3>
+          <p>정비가 필요한 사항을 사전에 파악해 예방정비 일정에 반영합니다.</p>
+        </div>
       </div>
       <div class="cc-card reveal" data-d="3">
-        <div class="cc-num">03 · DATA</div>
-        <h3>데이터 분석</h3>
-        <p>운전 데이터로 효율을 분석하고, 이상이 생겼을 때 신속한 진단을 돕습니다.</p>
+        <div class="cc-num">03</div>
+        <div class="cc-body">
+          <h3>데이터 분석</h3>
+          <p>운전 데이터로 효율을 분석하고, 이상이 생겼을 때 신속한 진단을 돕습니다.</p>
+        </div>
       </div>
       <div class="cc-card reveal" data-d="4">
-        <div class="cc-num">04 · ASSET</div>
-        <h3>통합 관리 · 보안</h3>
-        <p>상용·비상용·렌탈 등 용도가 다른 설비를 함께 관리하며, 타 브랜드(OEM) 제품과도 호환됩니다. 데이터 보안 기능을 갖춘 원격 모니터링 환경입니다.</p>
+        <div class="cc-num">04</div>
+        <div class="cc-body">
+          <h3>통합 관리 · 보안</h3>
+          <p><span class="cc-nb">상용·비상용·렌탈</span> 등 용도가 다른 설비를 함께 관리하며, 타 브랜드(OEM) 제품과도 호환됩니다. 데이터 보안 기능을 갖춘 원격 모니터링 환경입니다.</p>
+        </div>
       </div>
     </div>
 
@@ -1136,13 +1160,13 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
         </thead>
         <tbody>
           <tr><th scope="row">주요 기능</th><td>장비 추적, 정비 자동화·최적화</td><td>향상된 장비 관리를 위한 고주파 데이터 제공</td></tr>
-          <tr><th scope="row">보고 주기</th><td>하루 1회</td><td>위성 4시간마다 · 셀룰러 10분마다 · LAN/Wi-Fi 즉시</td></tr>
+          <tr><th scope="row">보고 주기</th><td>하루 1회</td><td>위성 4시간마다 · 셀룰러 10분마다 · <span class="cc-nb">LAN/Wi-Fi</span> 즉시</td></tr>
           <tr><th scope="row">자산 상태</th><td>일일 보고서로 전송</td><td>변경 시 즉시 전송</td></tr>
           <tr><th scope="row">기본 파라미터<small>연료 · DEF 수위 · 가동 시간 · kWh</small></th><td>제공</td><td>제공</td></tr>
           <tr><th scope="row">추가 엔진·전기 파라미터<small>최대 35개</small></th><td class="no">미제공</td><td>제공</td></tr>
           <tr><th scope="row">원격 제어</th><td class="no">미제공</td><td>제공</td></tr>
           <tr><th scope="row">모니터링 항목 수</th><td>13개</td><td>48개 <small>(가스발전기 전용 15개 포함)</small></td></tr>
-          <tr><th scope="row">비용</th><td>무료</td><td>유료(구독료)</td></tr>
+          <tr><th scope="row">비용<small>구독료 기준</small></th><td>무료</td><td>유료</td></tr>
         </tbody>
       </table>
     </div>
@@ -1159,16 +1183,27 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
     </details>
 
     <div class="cc-cva reveal">
-      <h3>CVA 체결 · 리빌드 · 컨트롤 판넬 업그레이드 시 Performance 등급 무료 제공</h3>
-      <p>CVA(Customer Value Agreement)는 Caterpillar 엔진·발전기의 정기점검과 관리 서비스를 묶은 계약입니다. 아래 세 경우에는 Performance 등급을 무료로 제공하는 프로모션이 운영됩니다.</p>
-      <ul class="cc-cva-list">
-        <li><strong>커넥티드 CVA 체결</strong><span>정기점검·관리 서비스 계약과 함께 연결</span></li>
-        <li><strong>리빌드(분해정비·오버홀) 후 연결</strong><span>리빌드한 엔진의 운전 상태를 데이터로 확인</span></li>
-        <li><strong>컨트롤 판넬 업그레이드</strong><span>새 발전기 컨트롤 판넬의 향상된 기능과 함께 사용</span></li>
-      </ul>
+      <div class="cc-cva-offer">
+        <div class="cc-cva-label">PROMOTION</div>
+        <h3>Performance 등급 무료 적용 프로모션</h3>
+        <p>CVA(Customer Value Agreement)는 Caterpillar 엔진·발전기의 정기점검과 관리 서비스를 묶은 계약입니다. 아래 세 경우가 Performance 등급 무료 적용 대상입니다.</p>
+        <ul class="cc-cva-list">
+          <li><strong>커넥티드 CVA 체결</strong><span><span class="cc-nb">정기점검·관리</span> 서비스 계약과 함께 연결</span></li>
+          <li><strong>리빌드 후 연결</strong><span><span class="cc-nb">분해정비·오버홀한</span> 엔진의 운전 상태를 데이터로 확인</span></li>
+          <li><strong>컨트롤 판넬 업그레이드</strong><span>새 발전기 컨트롤 판넬의 향상된 기능과 함께 사용</span></li>
+        </ul>
+      </div>
+      <div class="cc-cva-terms">
+        <h4>무료 적용은 현장 확인과 계약 체결을 거쳐 확정됩니다</h4>
+        <ol class="cc-terms-steps">
+          <li><div><strong>현장 확인</strong><span>설비와 통신 환경을 확인합니다.</span></div></li>
+          <li><div><strong>적용 여부 안내</strong><span>프로모션 대상 여부와 무료 적용 <span class="cc-nb">범위·기간을</span> 안내드립니다.</span></div></li>
+          <li><div><strong>계약 체결</strong><span>계약서 작성 후 무료 적용이 확정됩니다.</span></div></li>
+        </ol>
+      </div>
     </div>
-    <p class="sec-note">※ 등급별 제공 사항과 프로모션은 HAEIN의 CAT Connect 안내 자료를 기준으로 정리했으며, 적용 조건과 기간은 변경될 수 있습니다. 연결 방식(위성·셀룰러·LAN/Wi-Fi)과 적용 가능 여부는 설비와 현장 여건에 따라 달라, 상담 시 확인해 드립니다.</p>
-    <a class="cc-link" href="/contact/">CAT Connect · CVA 문의하기 →</a>
+    <p class="sec-note"><span>※ 등급별 제공 사항과 프로모션은 HAEIN의 CAT Connect 안내 자료를 기준으로 정리했습니다.</span> <span>프로모션은 운영 기간과 조건이 변경되거나 종료될 수 있습니다.</span> <span>표의 비용은 구독료 기준이며, 연결 방식과 연결에 필요한 사항은 설비와 현장 여건에 따라 달라 현장 확인 후 안내드립니다.</span></p>
+    <div class="cc-cta-row"><a class="cc-link" href="/contact/">CAT Connect · CVA 문의하기 <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 

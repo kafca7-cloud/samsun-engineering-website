@@ -66,3 +66,9 @@ _reference/tools/          build-product-table.js — 메인 제품 검색표 <t
 - **회신 시간 문구**: "문의하신 내용은 담당자가 검토하여 영업일 기준 24시간 이내에 회신드립니다." 한 문장으로 통일. 쓰이는 곳은 `/contact/`의 폼 머리말(`.reply-note`)·접수 버튼 옆(`.form-note`)·접수 완료 메시지와 메인 문의 배너, 모두 네 곳. 바꿀 때는 네 곳을 함께 수정. ("24시간 긴급 대응"은 출동 체계 문구로 별개)
 - **주요 실적(`/about/performance/`)**: 연도 제목은 모든 연도에 "주요 프로젝트"만 적는다(연도 전체에 '진행 중'을 붙이지 않음). 진행 여부는 행의 상태 칸에서 `status-badge done`(완료) / `status-badge ongoing`(진행 중)으로 표시. 작업 명칭은 "오버홀"(O/H 표기 안 씀), 고객사는 공식 명칭(한국서부발전·한국바스프 등). 같은 프로젝트가 `/services/maintenance/` 대표 프로젝트에도 있으므로 함께 수정.
 - **기술교육·자격(`/about/tech/`)**: CAT 기술교육 이수(단위 "건")와 국가기술자격 보유(단위 "종")를 카드 안에서 따로 묶는다(`.qual-group`). 하단 현황의 수치(이수 건수 합계·이수 인원, 자격 종류·보유 인원)는 카드 내용을 집계한 값이므로, 인력·이수증·자격이 바뀌면 카드의 건/종 배지와 합계를 함께 고칠 것. 기업 인증·면허는 중복해 싣지 않고 `/about/certifications/`로 링크.
+
+## 자료실 (`/resources/library/`)
+- **자료 추가**: PDF를 `files/library/`에 넣고 `resources/library/files.json`에 항목을 추가(title·category·description·url·type·size·date·published). 목록은 date 최신순으로 표시.
+- **분류**: 회사 소개서 · 제품 카탈로그 · 기술 자료 · 인증서. `category` 값은 버튼의 `data-cat`과 글자가 같아야 함("기술 자료"는 띄어 씀).
+- **빈 분류 숨김**: 자료가 한 건도 없는 분류 버튼은 스크립트가 숨기고, 자료가 생기면 다시 보여 줌. HTML의 `hidden` 속성은 불러오기 전 깜박임을 막는 기본값이라, 그 분류에 자료를 올리면 `hidden`도 지워 두는 것이 좋음(지우지 않아도 동작).
+- **CAT Connect 항목표**(`cat-connect-monitoring-parameters.pdf`): HAEIN의 CAT Connect 안내 자료를 기준으로 삼선 양식으로 만든 자료. 프로모션(무료 적용)·비용·QR은 넣지 않음. HAEIN 원본 팜플렛은 사이트에 올리지 않음. 등급 내용이 바뀌면 이 PDF와 `/services/maintenance/`의 CAT Connect 섹션 표·항목을 함께 수정. 편집용 원본은 `_reference/library-src/cat-connect-monitoring-parameters/`(배포 제외).

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>CAT Connect 등급별 제공 사항 · 모니터링 항목표</title>
+<!-- 인쇄용 원본: Chrome에서 열어 인쇄 → PDF로 저장 (A4 · 여백 없음 · 배경 그래픽 켬). 같은 폴더의 README.md 참고 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" crossorigin="anonymous">
+<style>@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: 'Pretendard', sans-serif; font-size: 9pt; line-height: 1.5; color: #111; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+.top { display: flex; align-items: center; justify-content: space-between; height: 19mm; padding: 1mm 15mm 0; }
+.top img { display: block; height: 10mm; width: auto; }
+.top .tag { display: flex; align-items: center; gap: 3mm; font-size: 7.6pt; color: #555; }
+.top .tag b { background: #000; color: #FFC400; font-size: 7pt; font-weight: 800; letter-spacing: 1.4pt; padding: 1.1mm 2.6mm 1.1mm 3mm; }
+.band { position: relative; margin: 0 15mm; padding: 6.4mm 7mm 6.8mm 9mm; background: #f5f5f5; }
+.band::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1.8mm; background: #FFC400; }
+.band .eyebrow { font-size: 7.2pt; font-weight: 800; letter-spacing: 2.2pt; color: #555; margin-bottom: 1.8mm; }
+.band h1 { font-size: 18pt; font-weight: 800; letter-spacing: -0.3pt; line-height: 1.25; margin: 0 0 2.4mm; color: #000; }
+.band p { font-size: 8.8pt; line-height: 1.6; color: #555; margin: 0; }
+main { padding: 0 15mm; }
+h2 { display: flex; align-items: baseline; gap: 2.2mm; font-size: 10.6pt; font-weight: 800; letter-spacing: -0.2pt; line-height: 1.3; margin: 5.6mm 0 2.5mm; color: #000; }
+h2::before { content: ''; align-self: center; flex-shrink: 0; width: 1.2mm; height: 4.2mm; background: #FFC400; }
+h2 small { font-size: 7.8pt; font-weight: 500; color: #7e7e7e; letter-spacing: 0; }
+.ov { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.ov div { background: #f5f5f5; padding: 3.1mm 3.5mm 3.3mm; }
+.ov b { display: block; font-size: 9pt; font-weight: 800; margin-bottom: 0.9mm; color: #000; }
+.ov b i { display: inline-block; font-style: normal; font-size: 6.8pt; font-weight: 800; color: #FFC400; background: #000; padding: 0.4mm 1.5mm; margin-right: 1.7mm; vertical-align: 0.25mm; }
+.ov span { display: block; font-size: 8pt; line-height: 1.55; color: #555; }
+table { width: 100%; border-collapse: collapse; border: 0.25mm solid #e0e0e0; }
+.tier th, .tier td { padding: 1.75mm 3mm; font-size: 8.6pt; line-height: 1.42; text-align: left; vertical-align: top; border-bottom: 0.25mm solid #e0e0e0; }
+.tier thead th { font-size: 8.2pt; font-weight: 800; letter-spacing: 0.3pt; color: #fff; background: #000; border-bottom: 0; }
+.tier thead th:last-child { color: #FFC400; }
+.tier tbody th { width: 27%; font-weight: 700; color: #000; background: #f5f5f5; }
+.tier tbody th small { display: block; font-size: 7.2pt; font-weight: 500; color: #7e7e7e; }
+.tier td { width: 29%; color: #2a2a2a; }
+.tier td:last-child { width: 44%; }
+.tier td.no { color: #8a8a8a; }
+.tier td small { font-size: 7.6pt; color: #555; }
+.tier tbody tr:last-child th, .tier tbody tr:last-child td { border-bottom: 0; }
+.par th, .par td { padding: 0 2.4mm; height: 5.3mm; font-size: 8.2pt; line-height: 1.25; text-align: left; vertical-align: middle; border-bottom: 0.2mm solid #e6e6e6; }
+.par thead th { height: 6.2mm; font-size: 7.6pt; font-weight: 800; letter-spacing: 0.2pt; color: #fff; background: #000; border-bottom: 0; }
+.par thead th.p { color: #FFC400; }
+.par .n { width: 10mm; text-align: center; }
+.par td.n { font-size: 7.4pt; color: #7e7e7e; }
+.par .k { width: 62mm; }
+.par td.k { font-weight: 600; color: #111; }
+.par td.e { font-size: 7.9pt; color: #555; }
+.par .c, .par .p { width: 22mm; text-align: center; }
+.par td.c, .par td.p { font-size: 7.4pt; color: #000; }
+.par td.off { font-size: 8.2pt; color: #9a9a9a; }
+.par tbody tr:nth-child(even) td { background: #fafafa; }
+.par tbody tr:last-child td { border-bottom: 0; }
+.notes { margin-top: 5.6mm; padding: 3.3mm 4.2mm 3.5mm; background: #f5f5f5; border-left: 1.2mm solid #FFC400; }
+.notes b { display: block; font-size: 8.4pt; font-weight: 800; color: #000; margin-bottom: 1mm; }
+.notes ul { list-style: none; margin: 0; padding: 0; }
+.notes li { position: relative; padding-left: 3mm; font-size: 7.9pt; line-height: 1.62; color: #555; }
+.notes li::before { content: '·'; position: absolute; left: 0.5mm; font-weight: 800; color: #000; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14mm; display: flex; align-items: center; justify-content: space-between; gap: 6mm; padding: 0 15mm; background: #000; color: #fff; }
+.bar .who { white-space: nowrap; }
+.bar .who b { font-size: 9.4pt; font-weight: 800; }
+.bar .who span { margin-left: 2mm; font-size: 7.2pt; font-weight: 700; color: #FFC400; letter-spacing: 0.2pt; }
+.bar .how { flex: 1; text-align: right; font-size: 7.5pt; line-height: 1.5; color: rgba(255,255,255,0.85); }
+.bar .how b { font-weight: 700; color: #fff; }
+.bar .pg { flex-shrink: 0; min-width: 9mm; text-align: right; font-size: 7.4pt; font-weight: 700; color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+
+<div class="page" id="p1">
+<div class="top"><img src="logo-crop.png" alt="SAMSUN 삼선엔지니어링"><div class="tag"><span>2026. 12.</span><b>기술 자료</b></div></div>
+<div class="band">
+  <div class="eyebrow">CAT CONNECT</div>
+  <h1>CAT Connect 등급별 제공 사항 · 모니터링 항목표</h1>
+  <p>CAT Connect는 Caterpillar 엔진·발전기의 원격 관리 시스템입니다. Connect와 Performance 두 등급의 제공 사항과, 등급별로 확인할 수 있는 모니터링 항목 48개를 정리했습니다.</p>
+</div>
+<main>
+  <h2>1. CAT Connect 개요</h2>
+  <div class="ov">
+    <div><b><i>01</i>원격 관리</b><span>비전링크(VisionLink)에서 엔진·발전기의 상태와 경보, 연료, 가동 시간을 확인합니다.</span></div>
+    <div><b><i>02</i>자산 통합 관리</b><span>상용·비상용·비상 가동·렌탈 등 용도가 다른 설비를 함께 관리하며, 타 브랜드(OEM) 제품과도 호환됩니다.</span></div>
+    <div><b><i>03</i>이용 환경</b><span>PC와 모바일 앱(iPhone·Android)에서 이용할 수 있습니다.</span></div>
+  </div>
+
+  <h2>2. 등급별 제공 사항</h2>
+  <table class="tier">
+    <thead><tr><th>구분</th><th>Connect</th><th>Performance</th></tr></thead>
+    <tbody>
+      <tr><th>주요 기능</th><td>장비 추적, 정비 자동화·최적화</td><td>향상된 장비 관리를 위한 고주파 데이터 제공</td></tr>
+      <tr><th>보고 주기</th><td>하루 1회</td><td>위성 4시간마다 · 셀룰러 10분마다 · LAN/Wi-Fi 즉시</td></tr>
+      <tr><th>자산 상태</th><td>일일 보고서로 전송</td><td>변경 시 즉시 전송</td></tr>
+      <tr><th>기본 파라미터<small>연료 · DEF 수위 · 가동 시간 · kWh</small></th><td>제공</td><td>제공</td></tr>
+      <tr><th>추가 엔진·전기 파라미터<small>최대 35개</small></th><td class="no">미제공</td><td>제공</td></tr>
+      <tr><th>원격 제어</th><td class="no">미제공</td><td>제공</td></tr>
+      <tr><th>모니터링 항목 수</th><td>13개</td><td>48개 <small>(가스발전기 전용 15개 포함)</small></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. 모니터링 항목 — 공통 13개 <small>Connect · Performance 두 등급 모두 제공</small></h2>
+  <table class="par"><thead><tr><th class="n">No.</th><th class="k">항목</th><th class="e">영문 표기</th><th class="c">Connect</th><th class="p">Performance</th></tr></thead><tbody>
+<tr><td class="n">1</td><td class="k">경보 / 이벤트</td><td class="e">Alarms / Events</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">2</td><td class="k">자산 상태</td><td class="e">Asset Status</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">3</td><td class="k">연료 소비량</td><td class="e">Fuel Consumption</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">4</td><td class="k">엔진 가동 시간</td><td class="e">Engine Hours</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">5</td><td class="k">연료 수위</td><td class="e">Fuel Level</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">6</td><td class="k">배터리 전압</td><td class="e">Battery Voltage</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">7</td><td class="k">위치</td><td class="e">Location</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">8</td><td class="k">DEF 수위</td><td class="e">DEF Level</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">9</td><td class="k">신호 강도</td><td class="e">Signal Strength</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">10</td><td class="k">통신 방식</td><td class="e">Cell / SAT / Wi-Fi / LAN</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">11</td><td class="k">냉각수 온도</td><td class="e">Coolant Temp</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">12</td><td class="k">총 DEF 소비량</td><td class="e">Total DEF Consumption</td><td class="c">●</td><td class="p">●</td></tr>
+<tr><td class="n">13</td><td class="k">총 누적 전력량</td><td class="e">Total kW Hours</td><td class="c">●</td><td class="p">●</td></tr>
+</tbody></table>
+</main>
+<div class="bar"><div class="who"><b>㈜삼선엔지니어링</b><span>CAT 공인 딜러</span></div>
+<div class="how"><b>Tel.</b> 061-642-1247 &nbsp;·&nbsp; <b>E-mail</b> samsun3618@hanmail.net &nbsp;·&nbsp; www.samsuneng.co.kr<br>전남광주통합특별시 여수시 좌수영로 919</div>
+<div class="pg">1 / 2</div></div>
+</div>
+
+<div class="page" id="p2">
+<div class="top"><img src="logo-crop.png" alt="SAMSUN 삼선엔지니어링"><div class="tag"><span>CAT Connect 등급별 제공 사항 · 모니터링 항목표</span><b>기술 자료</b></div></div>
+<main>
+  <h2 style="margin-top: 1.5mm">3. 모니터링 항목 — Performance 추가 20개 <small>Performance 등급에서만 제공</small></h2>
+  <table class="par"><thead><tr><th class="n">No.</th><th class="k">항목</th><th class="e">영문 표기</th><th class="c">Connect</th><th class="p">Performance</th></tr></thead><tbody>
+<tr><td class="n">14</td><td class="k">엔진 회전수</td><td class="e">Engine Speed</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">15</td><td class="k">오일 압력</td><td class="e">Oil Pressure</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">16</td><td class="k">오일 온도</td><td class="e">Oil Temperature</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">17</td><td class="k">자켓 워터 온도</td><td class="e">Jacket Water Temp</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">18</td><td class="k">엔진 부하율</td><td class="e">Engine Percent Load</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">19</td><td class="k">매연 누적량</td><td class="e">Soot Build Up</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">20</td><td class="k">총 무효 전력량</td><td class="e">Total kVAR Hours</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">21</td><td class="k">발전기 A상 교류 실효 전류</td><td class="e">Gen Phase A AC RMS Current</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">22</td><td class="k">발전기 B상 교류 실효 전류</td><td class="e">Gen Phase B AC RMS Current</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">23</td><td class="k">발전기 C상 교류 실효 전류</td><td class="e">Gen Phase C AC RMS Current</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">24</td><td class="k">발전기 평균 선간 교류 전압</td><td class="e">Gen Average AC L-L AC Voltage</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">25</td><td class="k">발전기 A상 상전압</td><td class="e">Gen Phase A L-N AC Voltage</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">26</td><td class="k">발전기 B상 상전압</td><td class="e">Gen Phase B L-N AC Voltage</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">27</td><td class="k">발전기 C상 상전압</td><td class="e">Gen Phase C L-N AC Voltage</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">28</td><td class="k">발전기 총 유효 전력</td><td class="e">Gen Total Real Power</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">29</td><td class="k">발전기 총 무효 전력</td><td class="e">Gen Total Reactive Power</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">30</td><td class="k">발전기 평균 주파수</td><td class="e">Gen Ave Frequency</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">31</td><td class="k">유효 전력 비율</td><td class="e">% kW</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">32</td><td class="k">피상 전력 비율</td><td class="e">% kVA</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">33</td><td class="k">역률 (계산치)</td><td class="e">Power Factor (Calculated)</td><td class="c off">–</td><td class="p">●</td></tr>
+</tbody></table>
+
+  <h2>3. 모니터링 항목 — 가스발전기 전용 15개 <small>Performance 등급 · 가스발전기에만 해당</small></h2>
+  <table class="par"><thead><tr><th class="n">No.</th><th class="k">항목</th><th class="e">영문 표기</th><th class="c">Connect</th><th class="p">Performance</th></tr></thead><tbody>
+<tr><td class="n">34</td><td class="k">목표 대비 엔진 회전수</td><td class="e">Engine Speed in Comparison to Target</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">35</td><td class="k">엔진 연료 밸브 위치</td><td class="e">Engine Fuel Valve Position</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">36</td><td class="k">엔진 스로틀 액추에이터 위치</td><td class="e">Engine Throttle Actuator Position</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">37</td><td class="k">엔진 스로틀 액추에이터 위치 2</td><td class="e">Engine Throttle Actuator Position 2</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">38</td><td class="k">엔진 터보 컴프레서 바이패스 밸브 위치</td><td class="e">Engine Turbo Comp Bypass Valve Position</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">39</td><td class="k">엔진 실제 점화 타이밍</td><td class="e">Engine Actual Ignition Timing</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">40</td><td class="k">엔진 냉각수 압력</td><td class="e">Engine Coolant Pressure</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">41</td><td class="k">엔진 냉각수 압력 2</td><td class="e">Engine Coolant Pressure 2</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">42</td><td class="k">엔진 흡기 매니폴드 온도</td><td class="e">Engine Intake Manifold Temperature</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">43</td><td class="k">엔진 흡기 매니폴드 온도 2</td><td class="e">Engine Intake Manifold Temperature 2</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">44</td><td class="k">엔진 연료 밸브 차압</td><td class="e">Engine Fuel Valve Diff Pressure</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">45</td><td class="k">엔진 스로틀 밸브 차압</td><td class="e">Engine Throttle Valve Differential Pressure</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">46</td><td class="k">엔진 스로틀 밸브 차압 2</td><td class="e">Engine Throttle Valve Differential Pressure 2</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">47</td><td class="k">엔진 흡기 매니폴드 압력</td><td class="e">Engine Intake Manifold Pressure</td><td class="c off">–</td><td class="p">●</td></tr>
+<tr><td class="n">48</td><td class="k">엔진 흡기 매니폴드 압력 2</td><td class="e">Engine Intake Manifold Pressure 2</td><td class="c off">–</td><td class="p">●</td></tr>
+</tbody></table>
+
+  <div class="notes">
+    <b>안내</b>
+    <ul>
+      <li>HAEIN의 CAT Connect 안내 자료를 기준으로 2026년 12월에 정리했으며, 등급별 제공 사항과 항목은 변경될 수 있습니다.</li>
+      <li>연결 방식(위성·셀룰러·LAN/Wi-Fi)과 적용 가능 여부는 설비와 현장 여건에 따라 달라, 현장 확인 후 안내드립니다.</li>
+      <li>등급별 이용 요금과 적용 조건은 상담 시 안내드립니다.</li>
+    </ul>
+  </div>
+</main>
+<div class="bar"><div class="who"><b>㈜삼선엔지니어링</b><span>CAT 공인 딜러</span></div>
+<div class="how"><b>Tel.</b> 061-642-1247 &nbsp;·&nbsp; <b>E-mail</b> samsun3618@hanmail.net &nbsp;·&nbsp; www.samsuneng.co.kr<br>전남광주통합특별시 여수시 좌수영로 919</div>
+<div class="pg">2 / 2</div></div>
+</div>
+
+</body>
+</html>

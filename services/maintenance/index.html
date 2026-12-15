@@ -1047,7 +1047,8 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
 <!-- ============ CAT Connect · CVA (원격 모니터링) ============
      출처: HAEIN 배포 「CAT Connect 엔진 및 발전기 원격 관리 시스템」 안내 자료.
      등급별 제공 사항·모니터링 항목 수·프로모션 조건이 바뀌면 이 섹션의 표와 문구를 함께 고칠 것.
-     프로모션은 '무료 제공'으로 단정하지 않는다 — '무료 적용 대상' + '현장 확인·계약 체결 후 확정' 조건을 함께 표기 -->
+     프로모션은 '무료 제공'으로 단정하지 않는다 — '무료 적용 대상' + '현장 확인·계약 체결 후 확정' 조건을 함께 표기.
+     같은 표·항목이 자료실 PDF(/files/library/cat-connect-monitoring-parameters.pdf)에도 있으므로 함께 고칠 것 -->
 <style>
   .connect-section { background: var(--cat-white); border-top: 1px solid var(--cat-border); }
   .cc-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
@@ -1076,6 +1077,10 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
   .cc-params dl { display: grid; grid-template-columns: 190px 1fr; gap: 0.9rem 1.2rem; margin: 0; padding: 0.4rem 16px 1.2rem; font-size: 13.5px; line-height: 1.7; }
   .cc-params dt { font-weight: 800; color: var(--cat-black); }
   .cc-params dd { margin: 0; color: var(--cat-gray4); word-break: keep-all; }
+  .cc-doc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0.9rem 0 0; font-size: 13.5px; line-height: 1.6; }
+  .cc-doc a { color: var(--cat-black); font-weight: 700; text-decoration: underline; text-decoration-color: var(--cat-yellow); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .cc-doc a:hover { text-decoration-color: var(--cat-black); }
+  .cc-doc span { font-size: 12.5px; color: var(--cat-gray3); white-space: nowrap; }
   .cc-cva { margin-top: 3rem; border-left: 5px solid var(--cat-yellow); }
   .cc-cva-offer { padding: 2.1rem 2rem 2.2rem; background: var(--cat-black); color: var(--cat-white); }
   .cc-cva-label { font-size: 11px; font-weight: 800; letter-spacing: 3px; color: var(--cat-yellow); margin-bottom: 0.8rem; }
@@ -1181,6 +1186,7 @@ nav#mainNav.mob-open .hamburger span:nth-child(3) { transform: translateY(-7px) 
         <dd>목표 대비 엔진 회전수, 연료 밸브 위치, 스로틀 액추에이터 위치(2), 터보 컴프레서 바이패스 밸브 위치, 실제 점화 타이밍, 냉각수 압력(2), 흡기 매니폴드 온도(2), 연료 밸브 차압, 스로틀 밸브 차압(2), 흡기 매니폴드 압력(2)</dd>
       </dl>
     </details>
+    <p class="cc-doc"><a href="/files/library/cat-connect-monitoring-parameters.pdf" target="_blank" rel="noopener">등급별 제공 사항 · 모니터링 항목표 PDF</a><span>자료실 · 기술 자료</span></p>
 
     <div class="cc-cva reveal">
       <div class="cc-cva-offer">

@@ -108,5 +108,15 @@
     "size": "1.2MB",
     "date": "2026-05-28",
     "published": true
+  },
+  {
+    "title": "CAT Connect 등급별 제공 사항 · 모니터링 항목표",
+    "category": "기술 자료",
+    "description": "Caterpillar 엔진·발전기 원격 관리 시스템 CAT Connect의 등급 비교 자료. Connect·Performance 등급별 제공 사항과 모니터링 항목 48개를 확인하실 수 있습니다.",
+    "url": "/files/library/cat-connect-monitoring-parameters.pdf",
+    "type": "PDF",
+    "size": "213KB",
+    "date": "2026-12-15",
+    "published": true
   }
   ]

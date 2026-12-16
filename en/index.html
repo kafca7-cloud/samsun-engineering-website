@@ -83,7 +83,8 @@ img { max-width: 100%; }
 
 /* ── NAV (compact, English) ── */
 nav#mainNav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--cat-white); border-bottom: 1px solid var(--cat-gray2); }
-.nav-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 2rem; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+/* Header width fixed at 1440px, same as the Korean pages (not tied to --max-w), so the logo does not shift between pages */
+.nav-inner { max-width: 1440px; margin: 0 auto; padding: 0 2rem; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; flex-shrink: 0; }
 .logo img { height: 48px; width: auto; display: block; }
 .logo-text { font-size: 19px; font-weight: 800; letter-spacing: 0; line-height: 1.1; white-space: nowrap; }

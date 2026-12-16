@@ -72,3 +72,8 @@ _reference/tools/          build-product-table.js — 메인 제품 검색표 <t
 - **분류**: 회사 소개서 · 제품 카탈로그 · 기술 자료 · 인증서. `category` 값은 버튼의 `data-cat`과 글자가 같아야 함("기술 자료"는 띄어 씀).
 - **빈 분류 숨김**: 자료가 한 건도 없는 분류 버튼은 스크립트가 숨기고, 자료가 생기면 다시 보여 줌. HTML의 `hidden` 속성은 불러오기 전 깜박임을 막는 기본값이라, 그 분류에 자료를 올리면 `hidden`도 지워 두는 것이 좋음(지우지 않아도 동작).
 - **CAT Connect 항목표**(`cat-connect-monitoring-parameters.pdf`): HAEIN의 CAT Connect 안내 자료를 기준으로 삼선 양식으로 만든 자료. 프로모션(무료 적용)·비용·QR은 넣지 않음. HAEIN 원본 팜플렛은 사이트에 올리지 않음. 등급 내용이 바뀌면 이 PDF와 `/services/maintenance/`의 CAT Connect 섹션 표·항목을 함께 수정. 편집용 원본은 `_reference/library-src/cat-connect-monitoring-parameters/`(배포 제외).
+
+## 머리글(상단 메뉴) 폭
+- 머리글 안쪽 폭(`nav#mainNav .nav-inner`)은 **전 페이지 1440px 고정**(메인 페이지 기준). 본문 폭 변수 `--max-w`(메인 1440px, 하위 페이지 1280px)와 묶지 말 것 — 묶으면 화면이 1280px보다 넓을 때 페이지를 옮길 때마다 로고·회사명·메뉴 위치가 달라짐.
+- 새 페이지는 기존 하위 페이지의 `nav-shared v2` 블록을 그대로 복사해서 쓸 것(`_reference/components/header-sub.html`은 예전 구조).
+- 영문 페이지(`/en/`)는 로고 크기·회사명 표기가 달라 머리글 폭(왼쪽 시작 위치)만 맞춰 둠.

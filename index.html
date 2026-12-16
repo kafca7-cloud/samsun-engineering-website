@@ -197,7 +197,8 @@ nav {
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 .nav-inner {
-  max-width: var(--max-w); margin: 0 auto;
+  /* 머리글 폭은 전 페이지 1280px 고정 (본문 폭 --max-w 와 묶지 말 것: 묶으면 페이지를 옮길 때 로고·메뉴 위치가 달라짐) */
+  max-width: 1280px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 2rem; height: 84px;
 }

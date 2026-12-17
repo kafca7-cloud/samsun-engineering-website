@@ -78,3 +78,9 @@ _reference/tools/          build-product-table.js — 메인 제품 검색표 <t
 - 그래서 메인 페이지는 본문(1440px)이 머리글(1280px)보다 넓음. 넓은 화면에서 로고가 본문 시작선보다 80px 안쪽에 놓이는 것은 의도된 배치.
 - 새 페이지는 기존 하위 페이지의 `nav-shared v2` 블록을 그대로 복사해서 쓸 것(`_reference/components/header-sub.html`은 예전 구조).
 - 영문 페이지(`/en/`)는 로고 크기·회사명 표기가 달라 머리글 폭(왼쪽 시작 위치)만 맞춰 둠.
+
+## 공지사항 (`/resources/notice/`)
+- **글 추가**: 가장 최근 글의 html을 복사해 제목·설명·canonical·og·breadcrumb·본문을 바꾸고, `posts.json` 맨 위에 항목 추가, `sitemap.xml`에 URL 추가. 목록은 date 최신순.
+- **날짜(date·파일 이름)**: 행사·사실이 있었던 날 기준(전기공사업 등록 글 2025-05-30, 계전협의회 기술세미나 글 2026-12-10). sitemap의 lastmod에는 실제 게시·수정일을 적음.
+- **사진**: `img/notice/`에 `YYYY-MM-DD-영문키워드.webp`(가로 1600px 또는 세로 1600px, 비율 유지). 글 안에서는 `<figure class="post-figure">`(가로 사진), `<figure class="post-figure is-portrait">`(세로 사진: 폭 460px로 제한) — 스타일은 사진이 들어간 글의 전용 `<style>` 블록에 있으므로 2026-12-10 글을 양식으로 쓸 것. `img`에는 width·height를 넣어 비율을 고정.
+- **공유 미리보기(og:image)**: 사진이 있는 글은 1200×630 JPG를 따로 만들어 지정(없으면 사이트 기본 `og-image.jpg`).
